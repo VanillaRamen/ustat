@@ -5,6 +5,18 @@
 #include <sys/stat.h>
 
 
+#define STYLE_CLEAR "\x1b[0m"
+#define STYLE_FGRED "\x1b[31m"
+#define STYLE_FGGREEN "\x1b[32m"
+#define STYLE_FGYELLOW "\x1b[33m"
+#define STYLE_FGBLUE "\x1b[34m"
+#define STYLE_FGMAGENTA "\x1b[35m"
+#define STYLE_FGCYAN "\x1b[36m"
+#define STYLE_FGWHITE "\x1b[37m"
+#define STYLE_FGBRIGHTRED "\x1b[91m"
+
+
+/* functions */
 void put_bytes(long int);
 
 
@@ -37,28 +49,28 @@ int main(int argc, char *argv[]) {
 		/* output stuff */
 		switch (stat.st_mode & S_IFMT) {
 			case S_IFSOCK:
-				fputs("Socket: ", stdout);
+				fputs(STYLE_FGBRIGHTRED"Socket: ", stdout);
 				break;
 			case S_IFLNK:
-				fputs("Symbolic Link: ", stdout);
+				fputs(STYLE_FGBLUE"Symbolic Link: ", stdout);
 				break;
 			case S_IFREG:
-				fputs("Regular File: ", stdout);
+				fputs(STYLE_FGWHITE"Regular File: ", stdout);
 				break;
 			case S_IFBLK:
-				fputs("Block Device: ", stdout);
+				fputs(STYLE_FGMAGENTA"Block Device: ", stdout);
 				break;
 			case S_IFDIR:
-				fputs("Directory: ", stdout);
+				fputs(STYLE_FGCYAN"Directory: ", stdout);
 				break;
 			case S_IFCHR:
-				fputs("Character Device: ", stdout);
+				fputs(STYLE_FGYELLOW"Character Device: ", stdout);
 				break;
 			case S_IFIFO:
-				fputs("FIFO: ", stdout);
+				fputs(STYLE_FGGREEN"FIFO: ", stdout);
 				break;
 			default:
-				fputs("? File: ", stdout);
+				fputs(STYLE_FGRED"? File: ", stdout);
 				break;
 		}
 		puts(argv[i]);
@@ -70,6 +82,7 @@ int main(int argc, char *argv[]) {
 		put_bytes(stat.st_size);
 
 		if (i != argc - 1) putchar('\n');
+		fputs(STYLE_CLEAR, stdout);
 	}
 
 	return 0;
